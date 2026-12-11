@@ -21,6 +21,14 @@ function cleanEntry(e) {
   return { date: e.date, weight: w, dose: s(e.dose), mood: s(e.mood), side: s(e.side), notes: s(e.notes) };
 }
 
+function cleanNote(n) {
+  if (!n || typeof n !== 'object') return null;
+  const text = typeof n.text === 'string' ? n.text.slice(0, 2000) : '';
+  const tags = Array.isArray(n.tags) ? n.tags.filter((t) => typeof t === 'string').map((t) => t.slice(0, 40)).slice(0, 12) : [];
+  return { text, tags };
+}
+const noteEmpty = (n) => !n || (!n.text.trim() && !n.tags.length);
+
 function cleanSettings(x) {
   if (!x) return null;
   const a = Number(x.startWeight), b = Number(x.goalWeight);
@@ -41,7 +49,7 @@ async function allVersions() {
 
 async function loadLatest() {
   const versions = await allVersions();
-  if (!versions.length) return { state: { entries: [], settings: null, deleted: {} }, versions };
+  if (!versions.length) return { state: { entries: [], settings: null, deleted: {}, notes: {} }, versions };
   const latest = versions[versions.length - 1];
   const res = await get(latest.pathname, { access: 'private', useCache: false });
   if (!res || res.statusCode !== 200) throw new Error('Could not read journal');
@@ -52,6 +60,7 @@ async function loadLatest() {
       entries: Array.isArray(data.entries) ? data.entries : [],
       settings: data.settings || null,
       deleted: data.deleted && typeof data.deleted === 'object' ? data.deleted : {},
+      notes: data.notes && typeof data.notes === 'object' ? data.notes : {},
       savedAt: data.savedAt || null,
     },
     versions,
@@ -92,6 +101,7 @@ export async function POST(request) {
     const byDate = new Map(state.entries.map((e) => [e.date, e]));
     const deleted = { ...state.deleted };
     let settings = state.settings;
+    const notes = { ...state.notes };
     let changed = false;
 
     if (body.op === 'upsert') {
@@ -104,6 +114,14 @@ export async function POST(request) {
       if (!DATE_RE.test(body.date)) return json({ error: 'Invalid date' }, 400);
       if (byDate.has(body.date)) { byDate.delete(body.date); changed = true; }
       deleted[body.date] = new Date().toISOString();
+    } else if (body.op === 'note') {
+      if (!DATE_RE.test(body.date)) return json({ error: 'Invalid date' }, 400);
+      const n = cleanNote(body.note);
+      if (!n) return json({ error: 'Invalid note' }, 400);
+      if (noteEmpty(n)) { if (notes[body.date]) { delete notes[body.date]; changed = true; } }
+      else { notes[body.date] = n; changed = true; }
+      // An emptied note is remembered so an old copy on another device doesn't bring it back.
+      if (noteEmpty(n)) { notes[body.date] = { text: '', tags: [], cleared: true }; changed = true; }
     } else if (body.op === 'settings') {
       const s = cleanSettings(body.settings);
       if (!s) return json({ error: 'Invalid settings' }, 400);
@@ -124,12 +142,20 @@ export async function POST(request) {
       }
       const s = cleanSettings(body.settings);
       if (s && (!settings || body.overwrite)) { settings = s; changed = true; }
+      if (body.notes && typeof body.notes === 'object') {
+        for (const [d, raw] of Object.entries(body.notes).slice(0, 5000)) {
+          if (!DATE_RE.test(d)) continue;
+          const n = cleanNote(raw);
+          if (!n || noteEmpty(n)) continue;
+          if (body.overwrite || !notes[d]) { notes[d] = n; changed = true; }
+        }
+      }
     } else {
       return json({ error: 'Unknown action' }, 400);
     }
 
     if (!changed) return json(state);
-    const saved = await saveNew({ entries: [...byDate.values()], settings, deleted }, versions);
+    const saved = await saveNew({ entries: [...byDate.values()], settings, deleted, notes }, versions);
     return json(saved);
   } catch (err) {
     return json({ error: 'Could not save journal' }, 500);

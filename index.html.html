@@ -13,8 +13,9 @@
 <title>The Weight Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
+
 /* Layout: an app shell. Short top bar, one page at a time sized to a phone screen, fixed tab bar at the bottom. */
 :root {
   --bg: #EDF0EE;
@@ -31,7 +32,7 @@
   --bar: rgba(250, 251, 250, 0.94);
   --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
   --f-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
-  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --f-mono: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
   --r: 10px;
   --nav-h: 60px;
 }
@@ -190,7 +191,7 @@ button, input, select { font: inherit; color: inherit; }
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px));
 }
-.tabbar-inner { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--nav-h); }
+.tabbar-inner { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); height: var(--nav-h); }
 .tab { border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 700; position: relative; }
 .tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tab[aria-current="page"] { color: var(--trend); }
@@ -200,6 +201,206 @@ button, input, select { font: inherit; color: inherit; }
 .confirm-box { border: 1px solid var(--goal); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); font-size: 14px; }
 .footer { text-align: center; padding-top: 4px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- v9: calmer layout ---------- */
+.icon-btn { border: none; background: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 16px; }
+.icon-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn[aria-pressed="true"] { color: var(--trend); background: var(--trend-soft); }
+.page.today { gap: 18px; padding-top: 6px; }
+.hero { border: none; background: none; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 4px; cursor: pointer; color: inherit; }
+.hero .big { font-size: clamp(64px, 19vw, 92px); }
+.hero-sub { font-family: var(--f-mono); font-size: 14px; color: var(--muted); }
+.hero-sub b { font-weight: 500; }
+.today-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+.today-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.today-line .num:first-child { font-size: 22px; font-weight: 500; }
+.today-line .flags { display: flex; gap: 4px; }
+.log-btn { width: 100%; min-height: 52px; font-size: 16px; border-radius: 12px; }
+.quiet { margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
+.headline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hl { display: flex; flex-direction: column; gap: 2px; padding: 2px 2px; min-width: 0; }
+.hl .v { font-family: var(--f-mono); font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hl .v small { font-size: 11px; color: var(--muted); margin-left: 3px; font-weight: 400; }
+.fold { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.fold summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 14px; cursor: pointer; font-family: var(--f-display); font-weight: 600; font-size: 15px; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "▸"; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.fold[open] summary::after { content: "▾"; }
+.fold summary .label { margin-left: auto; }
+.fold-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.sheet-wrap { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(10, 16, 14, 0.45); }
+.sheet { position: relative; width: 100%; max-width: 640px; background: var(--surface); border-radius: 18px 18px 0 0; padding: 16px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)); max-height: 92vh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(0,0,0,.2); animation: sheetUp .22s ease; }
+.sheet-body { display: flex; flex-direction: column; gap: 12px; }
+@keyframes sheetUp { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+body.sheet-open { overflow: hidden; }
+
+/* ---------- progress views ---------- */
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--sunk); border-radius: 10px; padding: 3px; gap: 3px; }
+.seg button { border: none; background: transparent; border-radius: 8px; min-height: 36px; font-weight: 700; font-size: 13px; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.pv { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+.pv-inner { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.pv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.pv-big { font-family: var(--f-display); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pv-big small { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-left: 6px; font-weight: 400; letter-spacing: 0; }
+.pv-mid { font-family: var(--f-mono); font-size: 18px; font-weight: 500; }
+.pv-chart { position: relative; min-width: 0; touch-action: pan-y; }
+.pv-chart text { font-family: var(--f-mono); font-size: 10.5px; fill: var(--muted); }
+.pv-chart text.pv-val { font-size: 13px; font-weight: 500; fill: var(--ink); }
+.pv-foot { font-size: 12.5px; }
+.ring-wrap { display: flex; align-items: center; gap: 18px; justify-content: center; flex-wrap: wrap; }
+.ring-wrap svg text { font-family: var(--f-mono); font-size: 12px; fill: var(--muted); }
+.ring-wrap svg text.ring-pct { font-family: var(--f-display); font-size: 36px; font-weight: 700; fill: var(--ink); }
+.ring-side { display: flex; flex-direction: column; gap: 10px; }
+.journey { list-style: none; margin: 8px 0 0; padding: 0 0 0 4px; display: flex; flex-direction: column; }
+.journey li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0 10px 18px; position: relative; border-left: 2px solid var(--line); font-size: 14.5px; }
+.journey li::before { content: ""; position: absolute; left: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); }
+.journey li.done { border-left-color: var(--trend); }
+.journey li.done::before { background: var(--trend); border-color: var(--trend); }
+.journey li.next::before { border-color: var(--goal); background: var(--surface); }
+.journey li.next { font-weight: 700; }
+.journey .jw { font-family: var(--f-mono); font-weight: 500; }
+.journey li:not(.done):not(.next) { color: var(--muted); }
+.wbars { display: flex; flex-direction: column; }
+.wbar { display: grid; grid-template-columns: 56px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 13.5px; }
+.wbar .num { text-align: right; font-size: 13px; }
+.wtrack { position: relative; height: 14px; }
+.wtrack b { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--line); }
+.wtrack i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.down-bar { background: var(--trend); }
+.up-bar { background: var(--up); }
+.pv-mini { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+.pv-mini > div { display: flex; gap: 8px; justify-content: flex-end; align-items: baseline; }
+.pv-mini .num { font-size: 14px; min-width: 42px; }
+.pv-head .note b { font-weight: 700; }
+
+/* ---------- full-height pages + notes ---------- */
+.app { min-height: 100vh; min-height: 100dvh; }
+.page:not([hidden]) { flex: 1; }
+#page-history .panel { flex: 1; }
+.note-card { flex: 1; display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; min-height: 220px; }
+.tagrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 11px; font-size: 13px; cursor: pointer; min-height: 34px; }
+.tag-chip[aria-pressed="true"] { background: var(--trend); border-color: var(--trend); color: var(--surface); font-weight: 700; }
+#note-text { flex: 1; width: 100%; min-height: 110px; resize: none; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; line-height: 1.45; }
+#note-text:focus, #in-note:focus { border-color: var(--trend); outline: none; box-shadow: 0 0 0 3px var(--trend-soft); }
+#in-note { width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; font: inherit; resize: vertical; }
+.note-text { white-space: pre-wrap; }
+
+/* ---------- calm detail lists ---------- */
+.fold-body { gap: 0; }
+.kvs { display: flex; flex-direction: column; }
+.kv { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.kvs .kv:first-child { border-top: none; }
+.kvs + .kvs .kv:first-child { border-top: 1px solid var(--line); }
+.kv > span:first-child { color: var(--muted); }
+.kv-v { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; white-space: nowrap; }
+.kv-v small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.kv-sub { font-weight: 400; color: var(--muted); margin-left: 8px; display: inline-block; min-width: 36px; }
+.kv-note { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+.fold summary .label { font-family: var(--f-body); text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+/* ---------- detail styles ---------- */
+.dt-label { margin-top: 6px; }
+.dt-story { display: flex; flex-direction: column; gap: 10px; }
+.st { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+.st-t { font-family: var(--f-display); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.st p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+.st p b { color: var(--ink); font-weight: 700; }
+.dt-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bc-v { font-family: var(--f-display); font-weight: 700; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.bc-v small { font-family: var(--f-body); font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 5px; letter-spacing: 0; }
+.bc-l { font-size: 13.5px; color: var(--muted); }
+.dt-meters { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 16px; display: flex; flex-direction: column; }
+.mt { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.mt:first-child { border-top: none; }
+.mt-top { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; }
+.mt-top b { font-variant-numeric: tabular-nums; }
+.mt-bar { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+.mt-bar i { display: block; height: 100%; border-radius: 4px; background: var(--trend); }
+.mt-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.dt-swipe { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.dt-swipe::-webkit-scrollbar { display: none; }
+.sw { flex: 0 0 100%; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; min-height: 260px; }
+.sw-t { font-family: var(--f-display); font-weight: 600; font-size: 15px; color: var(--muted); }
+.sw-big { font-family: var(--f-display); font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.sw-big small { font-family: var(--f-body); font-size: 15px; font-weight: 400; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+.sw-sub { color: var(--muted); font-size: 14px; }
+.sw-rows { margin-top: auto; display: flex; flex-direction: column; }
+.sw-rows div { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.sw-rows span { color: var(--muted); }
+.sw-dots { display: flex; justify-content: center; gap: 6px; }
+.sw-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.sw-dots i.on { background: var(--ink); }
+
+/* big cards, readable labels */
+.dt-cards { gap: 10px; }
+.bc { padding: 16px; gap: 8px; }
+.bc-l { font-size: 16px; font-weight: 700; color: var(--ink); opacity: .72; }
+.bc-v { font-size: 34px; }
+.bc-v small { font-size: 17px; margin-left: 6px; }
+
+/* ---------- card looks ---------- */
+#details { display: flex; flex-direction: column; gap: 10px; }
+/* Dark: solid ink tiles, light text */
+.look-dark { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.look-dark .c { background: var(--ink); color: var(--surface); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 108px; }
+.look-dark .c-l { font-size: 15px; font-weight: 700; opacity: .7; }
+.look-dark .c-v { font-family: var(--f-display); font-size: 32px; font-weight: 700; line-height: 1; margin-top: auto; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.look-dark .c-v small { font-family: var(--f-body); font-size: 16px; font-weight: 400; opacity: .7; margin-left: 5px; letter-spacing: 0; }
+/* Icons: soft tinted cards with an icon by each label */
+.look-icons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.look-icons .c { background: var(--trend-soft); border-radius: 16px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.look-icons .c-top { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 700; color: var(--trend); }
+.bc-i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.look-icons .c-v { font-family: var(--f-display); font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.look-icons .c-v small { font-family: var(--f-body); font-size: 16px; font-weight: 400; color: var(--muted); margin-left: 5px; letter-spacing: 0; }
+/* Rows: one wide card per number */
+.look-rows { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; }
+.look-rows .c { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.look-rows .c:first-child { border-top: none; }
+.look-rows .bc-i { color: var(--trend); }
+.look-rows .c-l { font-size: 17px; font-weight: 700; flex: 1; }
+.look-rows .c-v { font-family: var(--f-display); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.look-rows .c-v small { font-family: var(--f-body); font-size: 15px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+/* Hero: one big headline card, then a 3-across grid */
+.look-hero { display: flex; flex-direction: column; gap: 10px; }
+.hero-card { background: var(--trend); color: #fff; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.hero-card .c-l { font-size: 16px; font-weight: 700; opacity: .85; }
+.hero-card .c-big { font-family: var(--f-display); font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.hero-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hero-grid .c { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 8px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.hero-grid .c-v { font-family: var(--f-display); font-size: 24px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.hero-grid .c-v small { display: block; font-family: var(--f-body); font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.hero-grid .c-l { font-size: 14px; font-weight: 700; color: var(--muted); }
+
+/* ---------- one number font ---------- */
+body { font-variant-numeric: tabular-nums; }
+.label, .month, .demo-badge { font-family: var(--f-body); font-weight: 700; letter-spacing: 0.05em; font-size: 11.5px; }
+.big-unit, .hero-sub, .pv-big small, .tick-label, .chip, .pv-chart text, .chart-box text, .ring-wrap svg text { font-family: var(--f-body); }
+.hero-sub { font-size: 15px; }
+.hero-sub b, .mini .v, .tile .v, .hl .v, .pv-mid, .hrow .w, .journey .jw, .today-line .num:first-child { font-weight: 600; }
+
+/* ---------- feel: haptics + motion ---------- */
+.btn, .tab, .chip, .tag-chip, .grow, .hrow, .icon-btn, .hero, .c { transition: transform .12s ease, background-color .15s ease, color .15s ease; }
+.btn:active, .tag-chip:active, .icon-btn:active, .grow:active, .hrow:active, .tab:active { transform: scale(.96); }
+.tag-chip.pop { animation: pop .28s ease; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.page.enter { animation: pageIn .2s ease; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.big.bump { animation: bump .45s ease; display: inline-block; }
+@keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.06); color: var(--trend); } 100% { transform: scale(1); } }
+.toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 16px); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 60;
+  background: var(--ink); color: var(--surface); padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22); transition: opacity .2s ease, transform .25s cubic-bezier(.2,.9,.3,1.3); white-space: nowrap; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast .ck { width: 20px; height: 20px; border-radius: 50%; background: var(--trend); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+#note-status { transition: opacity .3s ease; }
+#note-status.fade { opacity: 0; }
+.mbar rect:nth-child(2) { transition: fill .2s ease; }
+@media (prefers-reduced-motion: reduce) { .page.enter, .big.bump, .tag-chip.pop { animation: none; } .toast { transition: none; } }
 </style>
 <style>html{padding-top:env(safe-area-inset-top,0px)}body{margin:0;-webkit-text-size-adjust:100%}</style>
 </head>
@@ -208,25 +409,23 @@ button, input, select { font: inherit; color: inherit; }
   <header class="topbar">
     <h1 id="page-title">Today</h1>
     <span class="status">
-      <span class="demo-badge" id="demo-badge" hidden>Demo data</span>
+      <span class="demo-badge" id="demo-badge" hidden>Demo</span>
       <span class="label sync" id="sync" data-state="wait">Connecting</span>
+      <button class="icon-btn" id="gear" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
     </span>
   </header>
 
   <div class="notice" id="offline" hidden>Can't reach the cloud. Anything you log is saved on this device and syncs when the app reconnects.</div>
 
   <!-- TODAY -->
-  <section class="page" id="page-today" data-page="today">
-    <div>
-      <div class="label" id="current-label">Current weight</div>
-      <div class="readout">
-        <div><span class="big" id="big">–</span><span class="big-unit">lbs</span></div>
-        <div class="readout-side">
-          <div class="mini"><span class="label">Lost</span><span class="v" id="mini-lost">–</span></div>
-          <div class="mini"><span class="label">To go</span><span class="v" id="mini-togo">–</span></div>
-        </div>
-      </div>
-    </div>
+  <section class="page today" id="page-today" data-page="today">
+    <button class="hero" id="hero" aria-label="Edit latest weigh-in">
+      <span class="label" id="current-label">Current weight</span>
+      <span><span class="big" id="big">–</span><span class="big-unit">lbs</span></span>
+      <span class="hero-sub" id="hero-sub"></span>
+    </button>
     <div>
       <div class="ruler" id="ruler" aria-hidden="true">
         <div class="ruler-track"><div class="ruler-fill" id="ruler-fill"></div></div>
@@ -239,90 +438,49 @@ button, input, select { font: inherit; color: inherit; }
       </div>
     </div>
 
-    <form class="panel" id="log-form" novalidate>
-      <div class="panel-head">
-        <h2 id="log-title">Log a weigh-in</h2>
-        <span class="label" id="log-hint"></span>
+    <div class="today-card" id="today-logged" hidden>
+      <div>
+        <span class="label">Today</span>
+        <div class="today-line"><span class="num" id="today-weight"></span><span class="num" id="today-delta"></span><span id="today-flags" class="flags"></span></div>
       </div>
-      <div class="form-grid">
-        <div class="field">
-          <label class="label" for="in-date">Date</label>
-          <input type="date" id="in-date" required>
-        </div>
-        <div class="field">
-          <label class="label" for="in-weight">Weight (lbs)</label>
-          <input type="number" inputmode="decimal" step="0.1" min="1" max="1000" id="in-weight" class="weight-input" placeholder="190.5" required>
-        </div>
-        <button type="button" class="linkish span-all" id="more-toggle" aria-expanded="false">Add dose, mood, or notes</button>
-        <div class="field" data-more hidden>
-          <label class="label" for="in-dose">Dose</label>
-          <input type="text" id="in-dose" placeholder="0.5 mg">
-        </div>
-        <div class="field" data-more hidden>
-          <label class="label" for="in-mood">Mood</label>
-          <select id="in-mood">
-            <option value="">Not set</option>
-            <option>Great</option><option>Good</option><option>Okay</option><option>Low</option><option>Rough</option>
-          </select>
-        </div>
-        <div class="field full" data-more hidden>
-          <label class="label" for="in-side">Side effects</label>
-          <input type="text" id="in-side" placeholder="nausea, fatigue, headache">
-        </div>
-        <div class="field full" data-more hidden>
-          <label class="label" for="in-notes">Notes</label>
-          <input type="text" id="in-notes" placeholder="anything else">
-        </div>
-        <div class="row span-all">
-          <button type="submit" class="btn primary" id="save-btn">Save weigh-in</button>
-          <button type="button" class="btn" id="cancel-edit" hidden>Cancel</button>
-          <span class="form-msg" id="form-msg" role="status"></span>
-        </div>
-      </div>
-    </form>
+      <button class="btn sm" id="today-edit">Edit</button>
+    </div>
+    <button class="btn primary log-btn" id="log-open">Log today's weight</button>
+    <p class="quiet" id="today-quiet"></p>
 
-    <div class="tiles three" id="quick"></div>
+    <section class="note-card" aria-labelledby="note-h">
+      <div class="panel-head">
+        <h2 id="note-h">Today's notes</h2>
+        <span class="label" id="note-status"></span>
+      </div>
+      <div class="tagrow" id="note-tags"></div>
+      <textarea id="note-text" placeholder="Side effects, how you slept, a night out, anything you want to remember about today."></textarea>
+    </section>
   </section>
 
-  <!-- TREND -->
-  <section class="page" id="page-trend" data-page="trend" hidden>
-    <div class="panel">
-      <div class="panel-head">
-        <div class="chips" role="group" aria-label="Date range">
-          <button class="chip" data-range="30" aria-pressed="false">1M</button>
-          <button class="chip" data-range="90" aria-pressed="true">3M</button>
-          <button class="chip" data-range="180" aria-pressed="false">6M</button>
-          <button class="chip" data-range="0" aria-pressed="false">All</button>
-        </div>
-        <span class="label" id="range-change"></span>
-      </div>
-      <div class="chart-box" id="chart-box">
-        <div class="empty" id="chart-empty">Your trend line appears after your first weigh-in.</div>
-        <svg id="chart" hidden></svg>
-        <div class="tip" id="tip"></div>
-      </div>
-      <div class="legend">
-        <span><i style="border-color:var(--ink);border-top-width:1px"></i>Daily</span>
-        <span><i style="border-color:var(--trend)"></i>7-day avg</span>
-        <span><i style="border-color:var(--long)"></i>30-day avg</span>
-        <span><i style="border-color:var(--goal);border-top-style:dashed"></i>Goal</span>
-      </div>
-    </div>
-    <div class="tiles" id="pace"></div>
-    <p class="note" id="pace-note"></p>
-  </section>
+  <!-- PROGRESS -->
+  <section class="page" id="page-progress" data-page="progress" hidden>
+    <div class="pv" id="pv"></div>
+    <div class="headline" id="headline" hidden></div>
 
-  <!-- STATS -->
-  <section class="page" id="page-stats" data-page="stats" hidden>
-    <div class="tiles" id="stats"></div>
-    <div class="panel" id="streak-panel">
-      <h2>Consistency</h2>
-      <div class="tiles" id="streaks"></div>
-      <div class="milestones" id="milestones"></div>
-    </div>
-    <div class="panel" id="weekly-panel">
-      <div class="panel-head"><h2>By the week</h2><span class="label">Avg · change</span></div>
-      <div id="weeks"></div>
+    <div id="details"></div>
+    <div id="folds" hidden>
+    <details class="fold" id="fold-pace">
+      <summary><span>Pace</span><span class="label" id="sum-pace"></span></summary>
+      <div class="fold-body"><div class="kvs" id="pace"></div><p class="note" id="pace-note" hidden></p></div>
+    </details>
+    <details class="fold">
+      <summary><span>All numbers</span><span class="label" id="sum-stats"></span></summary>
+      <div class="fold-body"><div class="kvs" id="stats"></div></div>
+    </details>
+    <details class="fold" id="streak-panel">
+      <summary><span>Streaks &amp; milestones</span><span class="label" id="sum-streak"></span></summary>
+      <div class="fold-body"><div class="kvs" id="streaks"></div><div class="kvs" id="milestones"></div></div>
+    </details>
+    <details class="fold" id="weekly-panel">
+      <summary><span>Last 6 weeks</span><span class="label" id="sum-weeks"></span></summary>
+      <div class="fold-body"><div class="kvs" id="weeks"></div></div>
+    </details>
     </div>
   </section>
 
@@ -376,26 +534,64 @@ button, input, select { font: inherit; color: inherit; }
       </div>
       <span class="form-msg" id="bk-msg" role="status"></span>
     </div>
-    <div class="label footer" id="footer">Synced to the cloud · v8</div>
+    <div class="label footer" id="footer">Synced to the cloud · v9</div>
   </section>
 </div>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="log-title">
+    <form class="sheet-body" id="log-form" novalidate>
+      <div class="panel-head">
+        <h2 id="log-title">Log a weigh-in</h2>
+        <button type="button" class="icon-btn" id="sheet-close" aria-label="Close">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label class="label" for="in-date">Date</label>
+          <input type="date" id="in-date" required>
+        </div>
+        <div class="field">
+          <label class="label" for="in-weight">Weight (lbs)</label>
+          <input type="number" inputmode="decimal" step="0.1" min="1" max="1000" id="in-weight" class="weight-input" placeholder="190.5" required>
+        </div>
+        <button type="button" class="linkish span-all" id="more-toggle" aria-expanded="false">Add dose, mood, or a note</button>
+        <div class="field" data-more hidden>
+          <label class="label" for="in-dose">Dose</label>
+          <input type="text" id="in-dose" placeholder="0.5 mg">
+        </div>
+        <div class="field" data-more hidden>
+          <label class="label" for="in-mood">Mood</label>
+          <select id="in-mood">
+            <option value="">Not set</option>
+            <option>Great</option><option>Good</option><option>Okay</option><option>Low</option><option>Rough</option>
+          </select>
+        </div>
+        <div class="field full" data-more hidden>
+          <label class="label" for="in-note">Note</label>
+          <textarea id="in-note" rows="3" placeholder="Side effects, how you slept, a night out"></textarea>
+        </div>
+        <div class="row span-all">
+          <button type="submit" class="btn primary" id="save-btn">Save weigh-in</button>
+                    <span class="form-msg" id="form-msg" role="status"></span>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <nav class="tabbar" aria-label="Pages">
   <div class="tabbar-inner">
     <button class="tab" data-tab="today" aria-current="page">
       <svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg>Today
     </button>
-    <button class="tab" data-tab="trend">
-      <svg viewBox="0 0 24 24"><path d="M3 6l6 6 4-4 8 9"/><path d="M15 17h6v-6"/></svg>Trend
-    </button>
-    <button class="tab" data-tab="stats">
-      <svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-7"/></svg>Stats
+    <button class="tab" data-tab="progress">
+      <svg viewBox="0 0 24 24"><path d="M3 6l6 6 4-4 8 9"/><path d="M15 17h6v-6"/></svg>Progress
     </button>
     <button class="tab" data-tab="history">
       <svg viewBox="0 0 24 24"><path d="M8 6h12"/><path d="M8 12h12"/><path d="M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg>History
-    </button>
-    <button class="tab" data-tab="settings">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings
     </button>
   </div>
 </nav>
@@ -496,13 +692,15 @@ function compute() {
 }
 
 
+
 // ---------- CLOUD storage: this device's copy + Vercel Blob via /api/journal ----------
 const Store = (() => {
-  const K_ENTRIES = 'wj:entries:v1', K_SETTINGS = 'wj:settings:v1', K_EXPORT = 'wj:lastExport:v1';
+  const K_ENTRIES = 'wj:entries:v1', K_SETTINGS = 'wj:settings:v1', K_EXPORT = 'wj:lastExport:v1', K_NOTES = 'wj:notes:v1';
   let queue = Promise.resolve();
   const saveLocal = () => {
     try { localStorage.setItem(K_ENTRIES, JSON.stringify(entries)); } catch (e) {}
     try { localStorage.setItem(K_SETTINGS, JSON.stringify(settings)); } catch (e) {}
+    try { localStorage.setItem(K_NOTES, JSON.stringify(notes)); } catch (e) {}
   };
   function apply(state) {
     if (!state || !Array.isArray(state.entries)) return;
@@ -510,6 +708,12 @@ const Store = (() => {
       try { localStorage.setItem('wj:entries:pre-sync', JSON.stringify(entries)); } catch (e) {}
     }
     entries = normalize(state.entries);
+    if (state.notes && typeof state.notes === 'object') {
+      // Keep a note being typed right now; take everything else from the cloud.
+      const typing = document.activeElement === $('note-text') ? notes[todayISO()] : null;
+      notes = cleanNotes(state.notes);
+      if (typing) notes[todayISO()] = typing;
+    }
     if (state.settings && isFinite(state.settings.startWeight) && isFinite(state.settings.goalWeight)) {
       settings = { startWeight: Number(state.settings.startWeight), goalWeight: Number(state.settings.goalWeight) };
       syncGoalInputs();
@@ -535,11 +739,12 @@ const Store = (() => {
     // and never brings back entries deleted on another device.
     let saved = null;
     try { const raw = localStorage.getItem(K_SETTINGS); if (raw) saved = JSON.parse(raw); } catch (e) {}
-    return send({ op: 'merge', entries, settings: saved });
+    return send({ op: 'merge', entries, settings: saved, notes });
   }
   return {
     init() {
       try { entries = normalize(JSON.parse(localStorage.getItem(K_ENTRIES) || '[]')); } catch (e) {}
+      try { notes = cleanNotes(JSON.parse(localStorage.getItem(K_NOTES) || '{}')); } catch (e) {}
       try {
         const s = JSON.parse(localStorage.getItem(K_SETTINGS) || 'null');
         if (s && isFinite(s.startWeight) && isFinite(s.goalWeight)) settings = { startWeight: Number(s.startWeight), goalWeight: Number(s.goalWeight) };
@@ -550,10 +755,11 @@ const Store = (() => {
     upsert(rec) { saveLocal(); send({ op: 'upsert', entry: rec }); },
     remove(date) { saveLocal(); send({ op: 'delete', date }); },
     saveSettings(s) { saveLocal(); send({ op: 'settings', settings: s }); },
-    importMerge(clean, sets) {
+    importMerge(clean, sets, importedNotes) {
       saveLocal();
-      send({ op: 'merge', entries: clean, settings: sets, overwrite: true });
+      send({ op: 'merge', entries: clean, settings: sets, notes: importedNotes, overwrite: true });
     },
+    saveNote(date, note) { saveLocal(); send({ op: 'note', date, note }); },
     lastExport() { try { return localStorage.getItem(K_EXPORT); } catch (e) { return null; } },
     async exportFile(filename, text, mime) {
       const blob = new Blob([text], { type: mime });
@@ -573,15 +779,365 @@ const Store = (() => {
   };
 })();
 
+
+// ---------- progress views (4 styles to compare) ----------
+let pvStyle = 'months';
+let pvRange = 90;
+const PV = { trend: 'Trend', months: 'Months', journey: 'Journey', weeks: 'Weeks' };
+
+function pvHeight(el, min = 260) {
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  const nav = 60 + 24;
+  return Math.max(min, Math.round(window.innerHeight - top - nav));
+}
+function svgEl(w, h, inner) { return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block;overflow:visible">${inner}</svg>`; }
+const monthShort = (iso) => toDate(iso).toLocaleDateString('en-US', { month: 'short' });
+
+function renderProgress() {
+  if (currentPage !== 'progress') return;
+  document.querySelectorAll('#pv-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pv === pvStyle)));
+  const s = compute();
+  const box = $('pv');
+  if (!s.n) { box.innerHTML = '<div class="empty">Your progress shows up after your first weigh-in.</div>'; return; }
+  box.innerHTML = '<div class="pv-inner" id="pv-inner"></div>';
+  ({ trend: pvTrend, months: pvMonths, journey: pvJourney, weeks: pvWeeks })[pvStyle](s, $('pv-inner'));
+  renderDetails();
+}
+
+// A. One smooth line: the 7-day average only, filling the screen.
+function pvTrend(s, el) {
+  let data = s.withAvg;
+  if (pvRange) { const cut = toDate(todayISO()).getTime() - pvRange * 86400000; data = data.filter(d => toDate(d.date).getTime() >= cut); }
+  const chg = data.length >= 2 ? data[data.length - 1].avg - data[0].avg : null;
+  const rangeName = { 30: 'last month', 90: 'last 3 months', 180: 'last 6 months', 0: 'all time' }[pvRange];
+  el.innerHTML = `
+    <div class="pv-head">
+      <div><div class="pv-big ${cls(chg)}">${chg === null ? '–' : signed(chg)}<small>lbs</small></div><div class="note">${rangeName}</div></div>
+      <div class="chips" role="group" aria-label="Date range">
+        ${[[30, '1M'], [90, '3M'], [180, '6M'], [0, 'All']].map(([v, l]) => `<button class="chip" data-r="${v}" aria-pressed="${v === pvRange}">${l}</button>`).join('')}
+      </div>
+    </div>
+    <div class="pv-chart" id="pv-chart"></div>
+    <p class="note pv-foot">The line is your 7-day average, which smooths out daily ups and downs. Touch the chart to see any day.</p>`;
+  el.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { pvRange = Number(b.dataset.r); renderProgress(); }));
+  const box = $('pv-chart');
+  if (data.length < 2) { box.innerHTML = '<div class="empty">Not enough weigh-ins in this range.</div>'; return; }
+  const W = box.clientWidth, H = pvHeight(box, 240) - 40;
+  const pL = 4, pR = 44, pT = 16, pB = 26, iW = W - pL - pR, iH = H - pT - pB;
+  const vals = data.map(d => d.avg);
+  const showGoal = settings.goalWeight >= Math.min(...vals) - 4;
+  if (showGoal) vals.push(settings.goalWeight);
+  const lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1);
+  const t0 = toDate(data[0].date).getTime(), t1 = toDate(data[data.length - 1].date).getTime();
+  const x = (iso) => pL + ((toDate(iso).getTime() - t0) / (t1 - t0 || 1)) * iW;
+  const y = (w) => pT + iH - ((w - lo) / (hi - lo || 1)) * iH;
+  const line = data.map((d, i) => (i ? 'L' : 'M') + x(d.date).toFixed(1) + ',' + y(d.avg).toFixed(1)).join('');
+  const area = line + `L${x(data[data.length - 1].date)},${pT + iH}L${x(data[0].date)},${pT + iH}Z`;
+  const ticks = [lo, Math.round((lo + hi) / 2), hi];
+  let grid = ticks.map(v => `<line x1="${pL}" x2="${pL + iW}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${W}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  // month labels
+  let months = '', seen = new Set();
+  data.forEach(d => { const k = d.date.slice(0, 7); if (!seen.has(k) && d.date.slice(8) <= '07') { seen.add(k); months += `<text x="${x(d.date)}" y="${H - 6}" text-anchor="start">${monthShort(d.date)}</text>`; } });
+  const last = data[data.length - 1], first = data[0];
+  box.innerHTML = svgEl(W, H, `
+    <defs><linearGradient id="pvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--trend)" stop-opacity=".28"/><stop offset="1" stop-color="var(--trend)" stop-opacity="0"/></linearGradient></defs>
+    ${grid}${months}
+    ${showGoal ? `<line x1="${pL}" x2="${pL + iW}" y1="${y(settings.goalWeight)}" y2="${y(settings.goalWeight)}" stroke="var(--goal)" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${pL + 4}" y="${y(settings.goalWeight) - 6}" style="fill:var(--goal)">Goal ${settings.goalWeight}</text>` : ''}
+    <path d="${area}" fill="url(#pvg)"/>
+    <path d="${line}" fill="none" stroke="var(--trend)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(first.date)}" cy="${y(first.avg)}" r="4" fill="var(--surface)" stroke="var(--trend)" stroke-width="2.5"/>
+    <circle cx="${x(last.date)}" cy="${y(last.avg)}" r="6" fill="var(--trend)" stroke="var(--surface)" stroke-width="3"/>
+    <text x="${x(last.date) - 10}" y="${y(last.avg) - 12}" text-anchor="end" class="pv-val">${last.avg.toFixed(1)}</text>
+    <line id="pvh" x1="0" x2="0" y1="${pT}" y2="${pT + iH}" stroke="var(--muted)" opacity="0"/>
+    <circle id="pvd" r="5" fill="var(--ink)" opacity="0"/>
+    <rect id="pvhit" x="${pL}" y="0" width="${iW}" height="${H}" fill="transparent"/>`)
+    + '<div class="tip" id="pv-tip"></div>';
+  const svg = box.querySelector('svg'), tip = $('pv-tip'), hl = svg.querySelector('#pvh'), dot = svg.querySelector('#pvd');
+  const show = (cx) => {
+    const r = svg.getBoundingClientRect(); const px = (cx - r.left) * (W / r.width);
+    let best = data[0]; data.forEach(d => { if (Math.abs(x(d.date) - px) < Math.abs(x(best.date) - px)) best = d; });
+    hl.setAttribute('x1', x(best.date)); hl.setAttribute('x2', x(best.date)); hl.setAttribute('opacity', '.5');
+    dot.setAttribute('cx', x(best.date)); dot.setAttribute('cy', y(best.avg)); dot.setAttribute('opacity', '1');
+    tip.innerHTML = `<div class="label">${fmtLong(best.date)}</div><div class="r"><span>7-day avg</span><span class="num">${best.avg.toFixed(1)}</span></div><div class="r"><span>Weighed</span><span class="num">${best.weight.toFixed(1)}</span></div>`;
+    tip.style.left = Math.max(0, Math.min(r.width - 172, x(best.date) * (r.width / W) - 86)) + 'px'; tip.style.top = '0px'; tip.classList.add('on');
+  };
+  const hide = () => { tip.classList.remove('on'); hl.setAttribute('opacity', '0'); dot.setAttribute('opacity', '0'); };
+  const hit = svg.querySelector('#pvhit');
+  hit.addEventListener('pointermove', e => show(e.clientX)); hit.addEventListener('pointerdown', e => show(e.clientX)); hit.addEventListener('pointerleave', hide);
+}
+
+// B. One bar per month: the average weight that month.
+let pvSel = null;   // selected month key, null = latest
+function pvMonths(s, el) {
+  const groups = new Map();
+  entries.forEach(e => { const k = e.date.slice(0, 7); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e.weight); });
+  const months = [...groups].map(([k, ws]) => ({ k, avg: ws.reduce((a, b) => a + b, 0) / ws.length, n: ws.length, low: Math.min(...ws), high: Math.max(...ws) })).slice(-12);
+  if (!months.some(m => m.k === pvSel)) pvSel = null;
+  const selI = pvSel ? months.findIndex(m => m.k === pvSel) : months.length - 1;
+  const sel = months[selI], prev = months[selI - 1];
+  const chg = prev ? sel.avg - prev.avg : null;
+  const name = toDate(sel.k + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const isCurrent = sel.k === todayISO().slice(0, 7);
+  el.innerHTML = `
+    <div class="pv-head">
+      <div>
+        <div class="label">${name}${isCurrent ? ' · so far' : ''}</div>
+        <div class="pv-big">${sel.avg.toFixed(1)}<small>lbs avg</small></div>
+        <div class="note"><b class="${cls(chg)}">${chg === null ? 'First month' : signed(chg) + ' lbs'}</b>${chg === null ? '' : ' vs. ' + toDate(prev.k + '-01').toLocaleDateString('en-US', { month: 'long' })}</div>
+      </div>
+      <div class="pv-mini">
+        <div><span class="label">Low</span><span class="num">${sel.low.toFixed(1)}</span></div>
+        <div><span class="label">High</span><span class="num">${sel.high.toFixed(1)}</span></div>
+        <div><span class="label">Weigh-ins</span><span class="num">${sel.n}</span></div>
+      </div>
+    </div>
+    <div class="pv-chart" id="pv-chart"></div>
+    <p class="note pv-foot">Each bar is your average weight for that month. Tap a bar to see that month.</p>`;
+  const box = $('pv-chart');
+  const W = box.clientWidth, H = pvHeight(box, 240) - 40;
+  const pT = 26, pB = 24, iH = H - pT - pB;
+  const lo = Math.floor(Math.min(...months.map(m => m.avg), settings.goalWeight) - 3), hi = Math.ceil(Math.max(...months.map(m => m.avg)) + 1);
+  const y = (w) => pT + iH - ((w - lo) / (hi - lo)) * iH;
+  const slot = W / months.length, bw = Math.min(40, slot * 0.62);
+  const bars = months.map((m, i) => {
+    const cx = slot * i + slot / 2, top = y(m.avg), on = i === selI;
+    return `<g class="mbar" data-m="${m.k}" style="cursor:pointer">
+      <rect x="${slot * i}" y="0" width="${slot}" height="${H}" fill="transparent"/>
+      <rect x="${cx - bw / 2}" y="${top}" width="${bw}" height="${pT + iH - top}" rx="6" fill="${on ? 'var(--trend)' : 'var(--sunk)'}"/>
+      ${slot > 30 || on ? `<text x="${cx}" y="${top - 7}" text-anchor="middle" class="${on ? 'pv-val' : ''}">${m.avg.toFixed(slot > 40 ? 1 : 0)}</text>` : ''}
+      <text x="${cx}" y="${H - 6}" text-anchor="middle" class="${on ? 'pv-val' : ''}">${toDate(m.k + '-01').toLocaleDateString('en-US', { month: 'narrow' })}</text></g>`;
+  }).join('');
+  const gy = y(settings.goalWeight);
+  box.innerHTML = svgEl(W, H, `${bars}<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="var(--goal)" stroke-width="1.5" stroke-dasharray="5 5" pointer-events="none"/><text x="4" y="${gy + 15}" pointer-events="none" style="fill:var(--goal);paint-order:stroke;stroke:var(--surface);stroke-width:4px">Goal ${settings.goalWeight}</text>`);
+  box.querySelectorAll('.mbar').forEach(g => g.addEventListener('click', () => { if (pvSel !== g.dataset.m) buzz(8); pvSel = g.dataset.m; renderProgress(); }));
+}
+
+// C. The journey: a progress ring plus every 5 lb milestone with the date you hit it.
+function pvJourney(s, el) {
+  const start = settings.startWeight, goal = settings.goalWeight;
+  const steps = [];
+  for (let w = start - 5; w > goal; w -= 5) steps.push(w);
+  steps.push(goal);
+  const hitDate = (w) => { const e = s.withAvg.find(d => d.avg <= w); return e ? e.date : null; };
+  const firstDate = entries[0].date;
+  const pct = Math.round(s.pct);
+  const R = 70, C = 2 * Math.PI * R;
+  const proj = s.projectedDate ? s.projectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : null;
+  const rows = [`<li class="done"><span class="jw">${start}</span><span>Start</span><span class="note">${fmtShort(firstDate)}</span></li>`];
+  let nextMarked = false;
+  steps.forEach(w => {
+    const d = hitDate(w);
+    const isGoal = w === goal;
+    if (d) rows.push(`<li class="done"><span class="jw">${w}</span><span>${isGoal ? 'Goal reached' : (start - w) + ' lbs down'}</span><span class="note">${fmtShort(d)}</span></li>`);
+    else {
+      const next = !nextMarked; nextMarked = true;
+      const left = (s.avg7now - w).toFixed(1);
+      rows.push(`<li class="${next ? 'next' : ''}"><span class="jw">${w}</span><span>${isGoal ? 'Goal' : (start - w) + ' lbs down'}</span><span class="note">${next ? left + ' lbs away' : isGoal && proj ? 'about ' + proj : ''}</span></li>`);
+    }
+  });
+  el.innerHTML = `
+    <div class="ring-wrap">
+      <svg viewBox="0 0 180 180" width="168" height="168">
+        <circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--sunk)" stroke-width="14"/>
+        <circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--trend)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C * pct / 100} ${C}" transform="rotate(-90 90 90)"/>
+        <text x="90" y="88" text-anchor="middle" class="ring-pct">${pct}%</text>
+        <text x="90" y="112" text-anchor="middle">of the way</text>
+      </svg>
+      <div class="ring-side">
+        <div><span class="label">Lost</span><div class="pv-mid down">${(start - s.current).toFixed(1)} lbs</div></div>
+        <div><span class="label">To go</span><div class="pv-mid">${Math.max(0, s.current - goal).toFixed(1)} lbs</div></div>
+        <div><span class="label">Goal date</span><div class="pv-mid">${proj ? proj.replace(/, \d{4}$/, '') : '–'}</div></div>
+      </div>
+    </div>
+    <ol class="journey">${rows.reverse().join('')}</ol>`;
+}
+
+// D. Week by week: did you go down or up each week?
+function pvWeeks(s, el) {
+  const weeks = s.weeks.filter(w => w.change !== null).slice(-12);
+  if (!weeks.length) { el.innerHTML = '<div class="empty">Week-by-week shows up after two weeks of weigh-ins.</div>'; return; }
+  const downs = weeks.filter(w => w.change < 0).length;
+  const avg = weeks.reduce((a, w) => a + w.change, 0) / weeks.length;
+  const max = Math.max(0.5, ...weeks.map(w => Math.abs(w.change)));
+  el.innerHTML = `
+    <div class="pv-head"><div><div class="pv-big">${downs}<small>of ${weeks.length} weeks</small></div><div class="note">went down · average ${signed(avg)} lbs a week</div></div></div>
+    <div class="wbars" id="pv-chart">
+      ${weeks.slice().reverse().map(w => {
+        const pctW = Math.abs(w.change) / max * 50;
+        const down = w.change < 0;
+        return `<div class="wbar">
+          <span class="wl">${fmtShort(w.weekStart)}</span>
+          <span class="wtrack"><i class="${down ? 'down-bar' : 'up-bar'}" style="${down ? 'right:50%' : 'left:50%'};width:${pctW}%"></i><b></b></span>
+          <span class="num ${cls(w.change)}">${signed(w.change)}</span>
+        </div>`;
+      }).join('')}
+    </div>
+    <p class="note pv-foot">Green bars to the left are weeks your average went down. Red bars to the right went up.</p>`;
+  const box = $('pv-chart');
+  const rowH = Math.max(28, Math.min(46, Math.floor((pvHeight(box, 240) - 40) / weeks.length)));
+  box.querySelectorAll('.wbar').forEach(r => { r.style.height = rowH + 'px'; });
+}
+
+document.querySelectorAll('#pv-switch button').forEach(b => b.addEventListener('click', () => { pvStyle = b.dataset.pv; renderProgress(); }));
+
+// ---------- detail stats under the Progress chart (4 styles to compare) ----------
+let dtStyle = 'cards';
+const DT_STYLES = { story: 'Sentences', cards: 'Big cards', meters: 'Meters', swipe: 'Swipe' };
+
+function detailData(s) {
+  const lbs = (v) => v === null ? '–' : v.toFixed(1);
+  const proj = s.projectedDate ? s.projectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : null;
+  const reached = s.milestones.filter(m => m.reached).length;
+  const nextM = s.milestones.find(m => !m.reached);
+  return { lbs, proj, reached, nextM, perWeek: s.weeklyRate === null ? null : -s.weeklyRate };
+}
+
+function renderDetails() {
+  const box = $('details');
+  if (!box) return;
+  document.querySelectorAll('#dt-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dt === dtStyle)));
+  const s = compute();
+  if (!s.n) { box.innerHTML = ''; return; }
+  box.innerHTML = ({ story: dtStory, cards: dtCards, meters: dtMeters, swipe: dtSwipe })[dtStyle](s, detailData(s));
+}
+
+// 1. Plain sentences, key numbers in bold.
+function dtStory(s, d) {
+  const abs = (v) => Math.abs(v).toFixed(1);
+  const para = (title, html) => `<div class="st"><div class="st-t">${title}</div><p>${html}</p></div>`;
+  const pace = d.perWeek === null ? 'Pace shows up after two weigh-ins on different days.'
+    : `You're ${d.perWeek <= 0 ? 'losing' : 'gaining'} about <b>${abs(d.perWeek)} lbs a week</b> on average${s.recentWeekly !== null ? `, and <b>${abs(s.recentWeekly)} lbs a week</b> over the last 4 weeks` : ''}.${d.proj ? ` At this pace you reach <b>${settings.goalWeight}</b> around <b>${d.proj}</b>.` : ''}`;
+  const nums = `Your 7-day average is <b>${d.lbs(s.avg7now)} lbs</b> and your lowest weigh-in was <b>${d.lbs(s.lowest)} lbs</b>. Over the last 30 days you've ${s.change30 !== null && s.change30 > 0 ? 'gained' : 'lost'} <b>${s.change30 === null ? '–' : abs(s.change30)} lbs</b>. You're <b>${s.pct.toFixed(0)}%</b> of the way to your goal.`;
+  const habit = `You've weighed in <b>${s.currentStreak} ${s.currentStreak === 1 ? 'day' : 'days'} in a row</b> (your best is ${s.longestStreak}) and logged on <b>${Math.round(s.consistency)}%</b> of days since you started.`;
+  const ms = `You've hit <b>${d.reached} of ${s.milestones.length}</b> milestones.${d.nextM ? ` Next up: <b>${d.nextM.label}</b>.` : ''}`;
+  return `<div class="dt-story">${para('Pace', pace)}${para('Where you are', nums)}${para('Habit', habit)}${para('Milestones', ms)}</div>`;
+}
+
+// 2. Big number cards, in 4 looks to compare.
+let cardLook = 'icons';
+const ICONS = {
+  week: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  goal: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+  avg: '<path d="M4 12h16"/><path d="M4 7c3 0 3 3 6 3s3-3 6-3 3 3 4 3"/>',
+  low: '<path d="M12 4v14"/><path d="M6 12l6 6 6-6"/>',
+  month: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  pct: '<path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/>',
+  streak: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 2 3 4"/>',
+  ms: '<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',
+};
+function dtCards(s, d) {
+  const sgn = (v) => v === null ? '–' : signed(v);
+  const items = [
+    ['week', 'Per week', sgn(d.perWeek), 'lbs'],
+    ['goal', 'Goal date', d.proj ? d.proj.replace(/, \d{4}$/, '') : '–', ''],
+    ['avg', '7-day average', d.lbs(s.avg7now), 'lbs'],
+    ['low', 'Lowest', d.lbs(s.lowest), 'lbs'],
+    ['month', 'Last 30 days', sgn(s.change30), 'lbs'],
+    ['pct', 'Progress', s.pct.toFixed(0), '%'],
+    ['streak', 'Streak', s.currentStreak, s.currentStreak === 1 ? 'day' : 'days'],
+    ['ms', 'Milestones', `${d.reached} of ${s.milestones.length}`, ''],
+  ];
+  const icon = (k) => `<svg class="bc-i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+  const val = (v, u) => `${v}${u ? `<small>${u}</small>` : ''}`;
+  const switcher = '';
+  let body = '';
+  if (cardLook === 'dark') {
+    body = `<div class="look-dark">${items.map(([k, l, v, u]) => `<div class="c"><div class="c-l">${l}</div><div class="c-v">${val(v, u)}</div></div>`).join('')}</div>`;
+  } else if (cardLook === 'icons') {
+    body = `<div class="look-icons">${items.map(([k, l, v, u]) => `<div class="c"><div class="c-top">${icon(k)}<span>${l}</span></div><div class="c-v">${val(v, u)}</div></div>`).join('')}</div>`;
+  } else if (cardLook === 'rows') {
+    body = `<div class="look-rows">${items.map(([k, l, v, u]) => `<div class="c">${icon(k)}<span class="c-l">${l}</span><span class="c-v">${val(v, u)}</span></div>`).join('')}</div>`;
+  } else {
+    const [hk, hl, hv, hu] = items[0];
+    body = `<div class="look-hero">
+      <div class="hero-card"><div class="c-l">Losing ${d.perWeek === null ? '–' : Math.abs(d.perWeek).toFixed(1)} lbs a week</div><div class="c-big">${items[1][2]}</div><div class="c-l">projected goal date</div></div>
+      <div class="hero-grid">${items.slice(2).map(([k, l, v, u]) => `<div class="c"><div class="c-v">${val(v, u)}</div><div class="c-l">${l}</div></div>`).join('')}</div>
+    </div>`;
+  }
+  return switcher + body;
+}
+
+// 3. Meters: each number as a bar against what it's measured on.
+function dtMeters(s, d) {
+  const meter = (label, valueText, pct, left, right) => `<div class="mt">
+      <div class="mt-top"><span>${label}</span><b>${valueText}</b></div>
+      <div class="mt-bar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
+      <div class="mt-ends"><span>${left}</span><span>${right}</span></div>
+    </div>`;
+  const start = settings.startWeight, goal = settings.goalWeight, span = Math.max(1, start - goal);
+  const lowPct = ((start - (s.lowest ?? start)) / span) * 100;
+  const recent = s.recentWeekly === null ? 0 : Math.max(0, -s.recentWeekly);
+  return `<div class="dt-meters">
+    ${meter('Progress to goal', s.pct.toFixed(0) + '%', s.pct, 'Start ' + start, 'Goal ' + goal)}
+    ${meter('Lowest so far', d.lbs(s.lowest) + ' lbs', lowPct, 'Start ' + start, 'Goal ' + goal)}
+    ${meter('Weekly pace, last 4 weeks', (s.recentWeekly === null ? '–' : signed(s.recentWeekly)) + ' lbs', (recent / 2) * 100, '0', '2 lbs/wk')}
+    ${meter('Current streak', s.currentStreak + ' days', (s.currentStreak / Math.max(1, s.longestStreak)) * 100, '0', 'Best: ' + s.longestStreak)}
+    ${meter('Days logged', Math.round(s.consistency) + '%', s.consistency, '0%', '100%')}
+    ${meter('Milestones', d.reached + ' of ' + s.milestones.length, (d.reached / s.milestones.length) * 100, d.nextM ? 'Next: ' + d.nextM.label : 'All done', '')}
+  </div>`;
+}
+
+// 4. Swipe: one topic per card, slide sideways.
+function dtSwipe(s, d) {
+  const sgn = (v) => v === null ? '–' : signed(v);
+  const slide = (title, big, unit, sub, rows) => `<div class="sw">
+      <div class="sw-t">${title}</div>
+      <div class="sw-big">${big}<small>${unit}</small></div>
+      <div class="sw-sub">${sub}</div>
+      <div class="sw-rows">${rows.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+    </div>`;
+  return `<div class="dt-swipe" id="dt-swipe">
+    ${slide('Pace', sgn(d.perWeek), 'lbs/wk', d.proj ? 'Goal around ' + d.proj : 'average since you started', [['Last 4 weeks', sgn(s.recentWeekly) + ' lbs/wk'], ['Best week', sgn(s.bestWeek) + ' lbs']])}
+    ${slide('Averages', d.lbs(s.avg7now), 'lbs', '7-day average', [['30-day average', d.lbs(s.avg30now) + ' lbs'], ['All-time average', d.lbs(s.allTimeAvg) + ' lbs'], ['Lowest', d.lbs(s.lowest) + ' lbs']])}
+    ${slide('Habit', s.currentStreak, s.currentStreak === 1 ? 'day' : 'days', 'current streak', [['Longest streak', s.longestStreak + ' days'], ['Days logged', Math.round(s.consistency) + '%'], ['Days tracked', Math.round(s.daysTracked)]])}
+    ${slide('Milestones', d.reached + '/' + s.milestones.length, '', 'reached', [['Next', d.nextM ? d.nextM.label : 'All done'], ['Progress', s.pct.toFixed(0) + '%']])}
+  </div>
+  <div class="sw-dots">${[0, 1, 2, 3].map(i => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>`;
+}
+document.addEventListener('scroll', (ev) => {
+  const el = ev.target;
+  if (!el || el.id !== 'dt-swipe') return;
+  const i = Math.round(el.scrollLeft / el.clientWidth);
+  document.querySelectorAll('.sw-dots i').forEach((dot, k) => dot.classList.toggle('on', k === i));
+}, true);
+document.querySelectorAll('#dt-switch button').forEach(b => b.addEventListener('click', () => { dtStyle = b.dataset.dt; renderDetails(); }));
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-look]'); if (b) { cardLook = b.dataset.look; renderDetails(); } });
+
 // ---------- state ----------
 const DEFAULT_SETTINGS = { startWeight: 191, goalWeight: 170 };
 let entries = [];          // sorted ascending by date
 let settings = { ...DEFAULT_SETTINGS };
+let animateNext = null;   // previous weight, to animate the big number after a save
+let notes = {};            // date -> { text, tags: [] }
+const NOTE_TAGS = ['Side effects', 'Nausea', 'Tired', 'Poor sleep', 'Went out', 'Drinks', 'Big meal', 'Workout'];
+function cleanNotes(obj) {
+  const out = {};
+  Object.entries(obj || {}).forEach(([d, n]) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !n) return;
+    const text = typeof n.text === 'string' ? n.text.slice(0, 2000) : '';
+    const tags = Array.isArray(n.tags) ? n.tags.filter(t => typeof t === 'string').slice(0, 12) : [];
+    if (text.trim() || tags.length) out[d] = { text, tags };
+  });
+  return out;
+}
+// The note for a day. Older entries kept notes and side effects on the weigh-in itself.
+function noteFor(date) {
+  if (notes[date]) return notes[date];
+  const e = entries.find(x => x.date === date);
+  const legacy = e ? [e.side ? 'Side effects: ' + e.side : '', e.notes].filter(Boolean).join('\n') : '';
+  return { text: legacy, tags: [] };
+}
+const hasNote = (date) => { const n = noteFor(date); return !!(n.text.trim() || n.tags.length); };
+function setNote(date, text, tags) {
+  const n = { text, tags };
+  if (text.trim() || tags.length) notes[date] = n; else notes[date] = { text: '', tags: [] };
+  Store.saveNote(date, notes[date]);
+}
 let range = 90;            // trend range in days, 0 = all
 let openRow = null;        // date of expanded history row
 let editing = null;        // date being edited
 let pendingDelete = null, pendingTimer = null;
-const PAGES = { today: 'Today', trend: 'Trend', stats: 'Stats', history: 'History', settings: 'Settings' };
+const PAGES = { today: 'Today', progress: 'Progress', history: 'History', settings: 'Settings' };
 let currentPage = 'today';
 
 function normalize(list) {
@@ -595,20 +1151,53 @@ function upsertMem(rec) {
   entries.sort((a, b) => a.date.localeCompare(b.date));
 }
 
+// ---------- feel: haptics, toasts, small animations ----------
+function buzz(ms = 12) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+let toastTimer = null;
+function toast(text) {
+  const t = $('toast');
+  t.innerHTML = `<span class="ck">✓</span>${esc(text)}`;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 1800);
+}
+const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countTo(el, from, to) {
+  if (reduceMotion() || !isFinite(from) || from === to) { el.textContent = to.toFixed(1); return; }
+  const start = performance.now(), dur = 600;
+  const step = (now) => {
+    const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (from + (to - from) * e).toFixed(1);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+}
+
 // ---------- navigation ----------
 function showPage(name) {
   if (!PAGES[name]) name = 'today';
   currentPage = name;
-  document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== name; });
+  document.querySelectorAll('.page').forEach(p => {
+    const show = p.dataset.page === name;
+    if (show && p.hidden) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
+    p.hidden = !show;
+  });
   document.querySelectorAll('.tab').forEach(t => {
     if (t.dataset.tab === name) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
   });
   $('page-title').textContent = PAGES[name];
+  $('gear').setAttribute('aria-pressed', String(name === 'settings'));
   window.scrollTo(0, 0);
-  if (name === 'trend') renderChart(compute());
+  if (name === 'progress') renderProgress();
   try { history.replaceState(null, '', '#' + name); } catch (e) {}
 }
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showPage(t.dataset.tab)));
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { if (currentPage !== t.dataset.tab) buzz(8); showPage(t.dataset.tab); }));
+let lastTab = 'today';
+$('gear').addEventListener('click', () => {
+  if (currentPage === 'settings') showPage(lastTab);
+  else { lastTab = currentPage; showPage('settings'); }
+});
 
 // ---------- render ----------
 function tile(label, value, unit, c = '', note = '') {
@@ -618,79 +1207,93 @@ function tile(label, value, unit, c = '', note = '') {
 function render() {
   const s = compute();
   // Today
-  $('big').textContent = s.n ? s.current.toFixed(1) : '–';
+  if (s.n && animateNext !== null) { countTo($('big'), animateNext, s.current); animateNext = null; }
+  else $('big').textContent = s.n ? s.current.toFixed(1) : '–';
   $('current-label').textContent = s.n ? 'Current weight · ' + fmtShort(entries[s.n - 1].date) : 'Current weight';
-  $('mini-lost').textContent = s.n ? signed(-s.totalLost) : '–';
-  $('mini-lost').className = 'v ' + (s.n ? cls(-s.totalLost) : '');
-  $('mini-togo').textContent = s.n ? Math.max(0, s.toGo).toFixed(1) : '–';
+  $('hero-sub').innerHTML = s.n
+    ? `<b class="${cls(-s.totalLost)}">${signed(-s.totalLost)}</b> lost · <b>${Math.max(0, s.toGo).toFixed(1)}</b> to go`
+    : 'Log your first weigh-in to start';
+  $('hero').disabled = !s.n;
   renderRuler(s);
-  const loggedToday = entries.some(e => e.date === todayISO());
-  $('log-hint').textContent = editing ? '' : loggedToday ? 'Today is logged' : (s.daysSinceLast ? `Last: ${s.daysSinceLast} ${s.daysSinceLast === 1 ? 'day' : 'days'} ago` : '');
-  $('quick').innerHTML = [
-    tile('Since last', signed(s.lastDelta), 'lbs', cls(s.lastDelta)),
-    tile('7 days', signed(s.change7), 'lbs', cls(s.change7)),
-    tile('Streak', s.n ? s.currentStreak : '–', s.n ? (s.currentStreak === 1 ? 'day' : 'days') : ''),
-  ].join('');
+  const todayEntry = entries.find(e => e.date === todayISO());
+  $('today-logged').hidden = !todayEntry;
+  $('log-open').hidden = !!todayEntry;
+  if (todayEntry) {
+    const i = entries.indexOf(todayEntry);
+    const d = i > 0 ? todayEntry.weight - entries[i - 1].weight : null;
+    $('today-weight').textContent = todayEntry.weight.toFixed(1);
+    $('today-delta').textContent = d === null ? '' : signed(d);
+    $('today-delta').className = 'num ' + cls(d);
+    $('today-flags').innerHTML = [todayEntry.dose ? `<span class="dot-flag dose">${esc(todayEntry.dose)}</span>` : '', hasNote(todayEntry.date) ? '<span class="dot-flag">note</span>' : ''].join('');
+  }
+  const bits = [];
+  if (s.change7 !== null) bits.push(`${signed(s.change7)} lbs this week`);
+  if (s.n && s.currentStreak > 1) bits.push(`${s.currentStreak}-day streak`);
+  $('today-quiet').textContent = bits.join(' · ');
 
   // Trend
-  if (currentPage === 'trend') renderChart(s);
+  if (currentPage === 'progress') renderProgress();
+  const projShort = s.projectedDate ? s.projectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '–';
+  const hl = (label, v, unit, c = '') => `<div class="hl"><span class="label">${label}</span><span class="v ${c}">${v}${unit ? `<small>${unit}</small>` : ''}</span></div>`;
+  $('headline').innerHTML = [
+    hl('7-day avg', s.avg7now === null ? '–' : s.avg7now.toFixed(1), 'lbs'),
+    hl('Per week', s.weeklyRate === null ? '–' : signed(-s.weeklyRate), s.weeklyRate === null ? '' : 'lbs', s.weeklyRate === null ? '' : cls(-s.weeklyRate)),
+    hl('Goal by', projShort, ''),
+  ].join('');
+  // Folded detail sections: one calm list style, no colors.
+  const lbs = (v) => v === null ? '–' : v.toFixed(1);
+  const chg = (v, d = 1) => v === null ? '–' : signed(v, d);
+  const kv = (label, value, unit = '') => `<div class="kv"><span>${label}</span><span class="kv-v">${value}${unit && value !== '–' ? ` <small>${unit}</small>` : ''}</span></div>`;
+  const plain = (str) => `<p class="kv-note">${str}</p>`;
+  $('sum-pace').textContent = s.weeklyRate === null ? '' : chg(-s.weeklyRate) + ' lbs/wk';
+  $('sum-stats').textContent = '';
+  $('sum-streak').textContent = s.n ? `${s.currentStreak} ${s.currentStreak === 1 ? 'day' : 'days'}` : '';
   if (s.weeklyRate !== null) {
     const r = s.weeklyRate;
-    const proj = s.projectedDate ? s.projectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '–';
-    $('pace').innerHTML = [
-      tile('Weekly pace', signed(-r, 2), 'lbs/wk', cls(-r)),
-      tile('Recent 4 wk', signed(s.recentWeekly), 'lbs/wk', cls(s.recentWeekly)),
-      tile('Best week', signed(s.bestWeek), 'lbs', cls(s.bestWeek)),
-      tile('Goal by', proj, ''),
-    ].join('');
+    const proj = s.projectedDate ? s.projectedDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '–';
     const note = r >= 1.5 ? 'Strong pace, typical for early semaglutide.' : r >= 0.5 ? 'Healthy, sustainable rate.' : r >= 0 ? 'Gentle progress. Give it time.' : 'Trending up. Worth checking in with your doctor.';
-    const projNote = s.projectedDate ? ` At this pace you reach your goal in about ${daysBetween(todayISO(), isoOf(s.projectedDate))} days.` : '';
-    $('pace-note').textContent = note + projNote;
+    $('pace').innerHTML = [
+      kv('Average per week, all time', chg(-r), 'lbs'),
+      kv('Average per week, last 4 weeks', chg(s.recentWeekly), 'lbs'),
+      kv('Best week', chg(s.bestWeek), 'lbs'),
+      kv('Projected goal date', proj),
+    ].join('') + plain(note);
+    $('pace-note').textContent = '';
   } else {
-    $('pace').innerHTML = '';
-    $('pace-note').textContent = 'Pace shows up after two weigh-ins on different days.';
+    $('pace').innerHTML = plain('Pace shows up after two weigh-ins on different days.');
+    $('pace-note').textContent = '';
   }
 
-  // Stats
   $('stats').innerHTML = [
-    tile('Lowest', s.lowest === null ? '–' : s.lowest.toFixed(1), 'lbs'),
-    tile('30 days', signed(s.change30), 'lbs', cls(s.change30)),
-    tile('7-day avg', s.avg7now === null ? '–' : s.avg7now.toFixed(1), 'lbs'),
-    tile('30-day avg', s.avg30now === null ? '–' : s.avg30now.toFixed(1), 'lbs'),
-    tile('All-time avg', s.allTimeAvg === null ? '–' : s.allTimeAvg.toFixed(1), 'lbs'),
-    tile('Avg / week', signed(s.avgPerWeek), 'lbs', cls(s.avgPerWeek)),
-    tile('Progress', s.pct.toFixed(0), '%'),
-    tile('Days tracked', Math.round(s.daysTracked), 'days'),
+    kv('Lowest weight', lbs(s.lowest), 'lbs'),
+    kv('7-day average', lbs(s.avg7now), 'lbs'),
+    kv('30-day average', lbs(s.avg30now), 'lbs'),
+    kv('All-time average', lbs(s.allTimeAvg), 'lbs'),
+    kv('Change, last 30 days', chg(s.change30), 'lbs'),
+    kv('Progress to goal', s.pct.toFixed(0), '%'),
+    kv('Days tracked', Math.round(s.daysTracked)),
   ].join('');
   $('streak-panel').hidden = !s.n;
   if (s.n) {
     $('streaks').innerHTML = [
-      tile('Current streak', s.currentStreak, s.currentStreak === 1 ? 'day' : 'days'),
-      tile('Longest', s.longestStreak, s.longestStreak === 1 ? 'day' : 'days'),
-      tile('Days logged', Math.round(s.consistency), '%'),
-      s.currentDose ? tile('Dose', esc(s.currentDose), '') : tile('Last logged', s.daysSinceLast === 0 ? 'Today' : s.daysSinceLast, s.daysSinceLast === 0 ? '' : 'days ago'),
+      kv('Current streak', s.currentStreak, s.currentStreak === 1 ? 'day' : 'days'),
+      kv('Longest streak', s.longestStreak, s.longestStreak === 1 ? 'day' : 'days'),
+      kv('Days logged', Math.round(s.consistency), '%'),
+      s.currentDose ? kv('Current dose', esc(s.currentDose)) : '',
     ].join('');
-    let nextMarked = false;
-    $('milestones').innerHTML = s.milestones.map(m => {
-      let c = 'ms';
-      if (m.reached) c += ' done'; else if (!nextMarked) { c += ' next'; nextMarked = true; }
-      return `<span class="${c}">${m.label}</span>`;
-    }).join('');
+    const reached = s.milestones.filter(m => m.reached).length;
+    const nextM = s.milestones.find(m => !m.reached);
+    $('milestones').innerHTML = kv('Milestones reached', `${reached} of ${s.milestones.length}`) + (nextM ? kv('Next milestone', nextM.label) : '');
   }
   $('weekly-panel').hidden = s.weeks.length < 2;
   if (s.weeks.length >= 2) {
+    $('sum-weeks').textContent = '';
     const shown = s.weeks.slice().reverse().slice(0, 6);
-    const maxDrop = Math.max(0.1, ...shown.map(w => w.change !== null && w.change < 0 ? -w.change : 0));
-    $('weeks').innerHTML = shown.map(w => `
-      <div class="wk">
-        <span>${fmtShort(w.weekStart)}</span>
-        <div class="bar"><b style="width:${w.change !== null && w.change < 0 ? (-w.change / maxDrop) * 100 : 0}%"></b></div>
-        <span class="num">${w.avg.toFixed(1)}</span>
-        <span class="num ${cls(w.change)}">${signed(w.change)}</span>
-      </div>`).join('');
+    $('weeks').innerHTML = shown.map(w => kv('Week of ' + fmtShort(w.weekStart), `${w.avg.toFixed(1)} <small>avg</small> <span class="kv-sub">${chg(w.change)}</span>`)).join('');
   }
 
   renderHistory();
+  renderNoteCard();
   renderBackupCount();
 }
 
@@ -840,7 +1443,7 @@ function dayRow(e, prev) {
   const d = prev ? e.weight - prev.weight : null;
   const dt = toDate(e.date);
   const open = openRow === e.date;
-  const flags = [e.dose ? `<span class="dot-flag dose">${esc(e.dose)}</span>` : '', e.mood ? `<span class="dot-flag">${esc(e.mood)}</span>` : '', (e.notes || e.side) ? `<span class="dot-flag">note</span>` : ''].join('');
+  const flags = [e.dose ? `<span class="dot-flag dose">${esc(e.dose)}</span>` : '', e.mood ? `<span class="dot-flag">${esc(e.mood)}</span>` : '', hasNote(e.date) ? `<span class="dot-flag">note</span>` : ''].join('');
   let html = `<button class="hrow" data-row="${e.date}" aria-expanded="${open}">
       <span class="d">${dt.toLocaleDateString('en-US', { weekday: 'short' })}<small>${dt.getDate()}</small></span>
       <span class="flags">${flags}</span>
@@ -854,8 +1457,7 @@ function dayRow(e, prev) {
         <dt>Date</dt><dd>${fmtLong(e.date)}</dd>
         ${e.dose ? `<dt>Dose</dt><dd>${esc(e.dose)}</dd>` : ''}
         ${e.mood ? `<dt>Mood</dt><dd>${esc(e.mood)}</dd>` : ''}
-        ${e.side ? `<dt>Side effects</dt><dd>${esc(e.side)}</dd>` : ''}
-        ${e.notes ? `<dt>Notes</dt><dd>${esc(e.notes)}</dd>` : ''}
+        ${(() => { const n = noteFor(e.date); return (n.tags.length ? `<dt>Tags</dt><dd>${n.tags.map(esc).join(', ')}</dd>` : '') + (n.text.trim() ? `<dt>Note</dt><dd class="note-text">${esc(n.text)}</dd>` : ''); })()}
       </dl>
       <div class="row">
         <button class="btn sm" data-edit="${e.date}">Edit</button>
@@ -929,37 +1531,57 @@ $('record').addEventListener('click', (ev) => {
     pendingDelete = null; clearTimeout(pendingTimer); openRow = null;
     entries = entries.filter(x => x.date !== date);
     render();
+    buzz([10, 40, 10]);
+    toast('Entry deleted');
     Store.remove(date);
   }
 });
 
-// ---------- log form ----------
+// ---------- log sheet ----------
 function setMore(open) {
   document.querySelectorAll('[data-more]').forEach(el => { el.hidden = !open; });
   $('more-toggle').hidden = open;
   $('more-toggle').setAttribute('aria-expanded', String(open));
 }
 function resetForm() {
-  ['in-weight', 'in-dose', 'in-side', 'in-notes'].forEach(id => { $(id).value = ''; });
+  ['in-weight', 'in-dose', 'in-note'].forEach(id => { $(id).value = ''; });
   $('in-mood').value = ''; $('in-date').value = todayISO(); setMore(false);
-  editing = null; $('cancel-edit').hidden = true; $('log-title').textContent = 'Log a weigh-in'; $('save-btn').textContent = 'Save weigh-in';
+  editing = null; $('log-title').textContent = 'Log a weigh-in'; $('save-btn').textContent = 'Save weigh-in';
+  $('form-msg').textContent = '';
+}
+let sheetNoteDirty = false;
+$('in-note').addEventListener('input', () => { sheetNoteDirty = true; });
+function openSheet() {
+  sheetNoteDirty = false;
+  if (!editing) $('in-note').value = noteFor($('in-date').value || todayISO()).text;
+  $('sheet').hidden = false;
+  document.body.classList.add('sheet-open');
+  setTimeout(() => { if (!editing) $('in-weight').focus(); }, 60);
+}
+function closeSheet() {
+  $('sheet').hidden = true;
+  document.body.classList.remove('sheet-open');
+  resetForm();
 }
 function startEdit(date) {
   const e = entries.find(x => x.date === date);
   if (!e) return;
+  resetForm();
   editing = date;
   $('in-date').value = e.date; $('in-weight').value = e.weight;
-  $('in-dose').value = e.dose; $('in-mood').value = e.mood; $('in-side').value = e.side; $('in-notes').value = e.notes;
+  $('in-dose').value = e.dose; $('in-mood').value = e.mood; $('in-note').value = noteFor(date).text;
   setMore(true);
   $('log-title').textContent = 'Edit ' + fmtShort(date);
   $('save-btn').textContent = 'Save changes';
-  $('cancel-edit').hidden = false;
-  $('form-msg').textContent = '';
-  showPage('today');
-  render();
+  openSheet();
 }
+$('log-open').addEventListener('click', () => { resetForm(); openSheet(); });
+$('today-edit').addEventListener('click', () => startEdit(todayISO()));
+$('hero').addEventListener('click', () => { if (entries.length) startEdit(entries[entries.length - 1].date); });
+$('sheet-close').addEventListener('click', closeSheet);
+$('sheet-backdrop').addEventListener('click', closeSheet);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
 $('more-toggle').addEventListener('click', () => setMore(true));
-$('cancel-edit').addEventListener('click', () => { resetForm(); render(); });
 $('in-date').value = todayISO();
 $('in-date').max = todayISO();
 $('log-form').addEventListener('submit', (ev) => {
@@ -968,13 +1590,23 @@ $('log-form').addEventListener('submit', (ev) => {
   const weight = parseFloat($('in-weight').value);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { $('form-msg').textContent = 'Pick a date.'; return; }
   if (!isFinite(weight) || weight <= 0 || weight > 1000) { $('form-msg').textContent = 'Enter a weight between 1 and 1000 lbs.'; $('in-weight').focus(); return; }
-  const rec = { date, weight, dose: $('in-dose').value.trim(), mood: $('in-mood').value, side: $('in-side').value.trim(), notes: $('in-notes').value.trim() };
-  const existed = entries.some(e => e.date === date);
+  const rec = { date, weight, dose: $('in-dose').value.trim(), mood: $('in-mood').value, side: '', notes: '' };
+  // Only touch the note if it was changed in this panel, or the entry moved to a new date.
+  const moved = editing && editing !== date;
+  if (sheetNoteDirty || moved) {
+    const prevNote = noteFor(editing || date);
+    setNote(date, $('in-note').value, prevNote.tags);
+    if (moved) { notes[editing] = { text: '', tags: [] }; Store.saveNote(editing, notes[editing]); }
+  }
   if (editing && editing !== date) { entries = entries.filter(x => x.date !== editing); Store.remove(editing); }
+  const before = entries.length ? entries[entries.length - 1].weight : null;
+  const wasEditing = !!editing;
   upsertMem(rec);
-  resetForm();
+  closeSheet();
+  if (before !== null && entries[entries.length - 1].date === date) animateNext = before;
   render();
-  $('form-msg').textContent = (existed ? 'Updated ' : 'Saved ') + fmtShort(date) + '.';
+  buzz(18);
+  toast(wasEditing ? 'Changes saved' : 'Weigh-in saved');
   Store.upsert(rec);
 });
 
@@ -989,7 +1621,8 @@ $('goal-form').addEventListener('submit', (ev) => {
   if (!isFinite(st) || !isFinite(gl) || st <= 0 || gl <= 0) { $('goal-msg').textContent = 'Enter both weights.'; return; }
   settings = { startWeight: st, goalWeight: gl };
   render();
-  $('goal-msg').textContent = 'Goals saved.';
+  $('goal-msg').textContent = '';
+  buzz(15); toast('Goals saved');
   Store.saveSettings(settings);
 });
 
@@ -1000,10 +1633,10 @@ function renderBackupCount() {
 }
 function csvCell(v) { const s = v == null ? '' : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 $('exp-json').addEventListener('click', () => Store.exportFile(`weight-journal-backup-${todayISO()}.json`,
-  JSON.stringify({ app: 'weight-journal', version: 1, exportedAt: new Date().toISOString(), entries, settings }, null, 2), 'application/json'));
+  JSON.stringify({ app: 'weight-journal', version: 2, exportedAt: new Date().toISOString(), entries, settings, notes }, null, 2), 'application/json'));
 $('exp-csv').addEventListener('click', () => {
-  const rows = entries.map(e => [e.date, e.weight, e.dose, e.mood, e.side, e.notes].map(csvCell).join(','));
-  Store.exportFile(`weight-journal-${todayISO()}.csv`, '﻿' + ['Date,Weight (lbs),Dose,Mood,Side effects,Notes', ...rows].join('\r\n'), 'text/csv');
+  const rows = entries.map(e => { const n = noteFor(e.date); return [e.date, e.weight, e.dose, e.mood, n.tags.join('; '), n.text].map(csvCell).join(','); });
+  Store.exportFile(`weight-journal-${todayISO()}.csv`, '﻿' + ['Date,Weight (lbs),Dose,Mood,Tags,Note', ...rows].join('\r\n'), 'text/csv');
 });
 let pendingImport = null;
 $('imp-btn').addEventListener('click', () => $('imp-file').click());
@@ -1024,7 +1657,7 @@ function prepareImport(text) {
   const added = clean.filter(e => !have.has(e.date)).length;
   const sets = data && data.settings && isFinite(data.settings.startWeight) && isFinite(data.settings.goalWeight)
     ? { startWeight: Number(data.settings.startWeight), goalWeight: Number(data.settings.goalWeight) } : null;
-  pendingImport = { clean, sets };
+  pendingImport = { clean, sets, importedNotes: cleanNotes(data && data.notes) };
   $('imp-summary').innerHTML = `<strong>${clean.length} entries</strong>, ${fmtShort(clean[0].date)} to ${fmtShort(clean[clean.length - 1].date)}. ${added} new, ${clean.length - added} on dates you already have (the file's version is used). Nothing is deleted.`;
   $('imp-confirm').hidden = false;
   $('bk-msg').textContent = '';
@@ -1032,20 +1665,67 @@ function prepareImport(text) {
 $('imp-cancel').addEventListener('click', () => { pendingImport = null; $('imp-confirm').hidden = true; });
 $('imp-go').addEventListener('click', () => {
   if (!pendingImport) return;
-  const { clean, sets } = pendingImport;
+  const { clean, sets, importedNotes } = pendingImport;
   pendingImport = null; $('imp-confirm').hidden = true;
   clean.forEach(upsertMem);
+  Object.assign(notes, importedNotes);
   if (sets) { settings = sets; syncGoalInputs(); }
   render();
   $('bk-msg').textContent = `Imported ${clean.length} entries.`;
-  Store.importMerge(clean, sets);
+  buzz(18); toast(`Imported ${clean.length} entries`);
+  Store.importMerge(clean, sets, importedNotes);
+});
+
+// ---------- today's notes ----------
+let noteTimer = null, noteDate = todayISO();
+function renderNoteCard() {
+  noteDate = todayISO();
+  const n = noteFor(noteDate);
+  if (document.activeElement !== $('note-text')) $('note-text').value = n.text;
+  $('note-tags').innerHTML = NOTE_TAGS.map(t => `<button type="button" class="tag-chip" aria-pressed="${n.tags.includes(t)}" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
+}
+function saveNoteCard(statusText) {
+  clearTimeout(noteTimer);
+  const cur = noteFor(noteDate);
+  const text = $('note-text').value;
+  if (text === cur.text && notes[noteDate]) { return; }
+  setNote(noteDate, text, cur.tags);
+  flashNoteStatus(statusText || 'Saved ✓');
+  render();
+}
+let noteStatusTimer = null;
+function flashNoteStatus(text) {
+  const el = $('note-status');
+  el.classList.remove('fade'); el.textContent = text;
+  clearTimeout(noteStatusTimer);
+  noteStatusTimer = setTimeout(() => el.classList.add('fade'), 1600);
+}
+$('note-text').addEventListener('input', () => {
+  $('note-status').classList.remove('fade');
+  $('note-status').textContent = 'Typing…';
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => saveNoteCard(), 900);
+});
+$('note-text').addEventListener('blur', () => { if (noteTimer) saveNoteCard(); });
+$('note-tags').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-tag]');
+  if (!b) return;
+  const cur = noteFor(noteDate);
+  const tags = cur.tags.includes(b.dataset.tag) ? cur.tags.filter(t => t !== b.dataset.tag) : [...cur.tags, b.dataset.tag];
+  setNote(noteDate, $('note-text').value, tags);
+  buzz(8);
+  flashNoteStatus('Saved ✓');
+  render();
+  const again = document.querySelector(`#note-tags [data-tag="${CSS.escape(b.dataset.tag)}"]`);
+  if (again) { again.classList.add('pop'); }
 });
 
 // ---------- sync status ----------
 function setSync(state, text) {
   const el = $('sync');
   el.dataset.state = state === 'synced' ? 'live' : state === 'error' ? 'off' : 'wait';
-  el.textContent = text || (state === 'synced' ? 'Synced ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : state === 'saving' ? 'Saving' : state === 'error' ? 'Offline' : 'Connecting');
+  el.textContent = text || (state === 'synced' ? 'Synced' : state === 'saving' ? 'Saving' : state === 'error' ? 'Offline' : 'Connecting');
+  if (state === 'synced') el.title = 'Synced at ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   $('offline').hidden = state !== 'error';
 }
 
@@ -1054,9 +1734,10 @@ Store.init();
 syncGoalInputs();
 render();
 showPage((location.hash || '').replace('#', '') || 'today');
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (currentPage === 'trend') renderChart(compute()); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (currentPage === 'progress') renderProgress(); });
 let resizeT;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (currentPage === 'trend') renderChart(compute()); }, 120); });
+window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (currentPage === 'progress') renderProgress(); }, 120); });
+
 
 </script>
 </body>
